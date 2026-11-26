@@ -267,6 +267,20 @@ func TestSetCommonConfig(t *testing.T) {
 				Name: "health-addr",
 			}},
 		},
+		"supported tls arguments": {
+			containerArgs: []operatorv1alpha1.Arg{{
+				Name: "tls-min-version", Value: "1.2",
+			}, {
+				Name: "tls-cipher-suites", Value: "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+			}, {
+				Name: "tls-groups", Value: "secp384r1",
+			}},
+			expectedNewArgs: []string{
+				"--tls-min-version=1.2",
+				"--tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+				"--tls-groups=secp384r1",
+			},
+		},
 		"single-arg flags": {
 			containerArgs: []operatorv1alpha1.Arg{{
 				Name: "log-file", Value: "/dev/null",

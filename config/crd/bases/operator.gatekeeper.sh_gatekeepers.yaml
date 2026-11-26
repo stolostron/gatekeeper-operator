@@ -1024,7 +1024,6 @@ spec:
                       • mutating-webhook-configuration-name
                       • disable-cert-rotation
                       • client-cert-name
-                      • tls-min-version
                     items:
                       description: Arg represents an argument for the container binary.
                       properties:
@@ -1483,7 +1482,6 @@ spec:
                       • mutating-webhook-configuration-name
                       • disable-cert-rotation
                       • client-cert-name
-                      • tls-min-version
                     items:
                       description: Arg represents an argument for the container binary.
                       properties:

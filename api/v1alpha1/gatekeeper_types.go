@@ -97,7 +97,6 @@ type CommonConfig struct {
 	// • mutating-webhook-configuration-name
 	// • disable-cert-rotation
 	// • client-cert-name
-	// • tls-min-version
 	//
 	// +optional
 	ContainerArguments []Arg `json:"containerArguments,omitempty"`
