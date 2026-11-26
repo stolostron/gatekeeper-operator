@@ -1047,7 +1047,6 @@ func setCommonConfig(log logr.Logger, obj *unstructured.Unstructured, config ope
 		"mutating-webhook-configuration-name",
 		"disable-cert-rotation",
 		"client-cert-name",
-		"tls-min-version",
 	}
 
 	for _, arg := range config.ContainerArguments {
