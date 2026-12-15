@@ -13,6 +13,12 @@ base_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)"
 
 csv_file=${base_dir}/bundle/manifests/gatekeeper-operator-product.clusterserviceversion.yaml
 
+# ART rebase pins these pullspecs to registry digests. Leave that rebase alone.
+# This script must not rename gatekeeper-operator-product.
+if grep -Eq 'registry\.redhat\.io/gatekeeper/[^[:space:]]+@sha256:[0-9a-fA-F]{64}' "${csv_file}"; then
+  exit 0
+fi
+
 # Patch images in the CSV for:
 # Gatekeeper
 #   - containerImage annotation
