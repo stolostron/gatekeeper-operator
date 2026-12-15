@@ -1,0 +1,12 @@
+kind: ImageStream
+apiVersion: image.openshift.io/v1
+spec:
+  tags:
+  - name: gatekeeper-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9:latest
+  - name: gatekeeper-rhel9-operator
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9-operator:latest

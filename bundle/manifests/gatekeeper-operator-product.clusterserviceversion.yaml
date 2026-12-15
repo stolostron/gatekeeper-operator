@@ -31,6 +31,7 @@ metadata:
       Advanced Cluster Management for Kubernetes"]'
     operators.operatorframework.io/builder: operator-sdk-v1.41.1
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+    containerImage: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9:latest
     repository: https://github.com/stolostron/gatekeeper-operator
     support: Red Hat
   labels:
@@ -409,8 +410,8 @@ spec:
                 - /manager
                 env:
                 - name: RELATED_IMAGE_GATEKEEPER
-                  value: quay.io/gatekeeper/gatekeeper:v3.20.1
-                image: quay.io/gatekeeper/gatekeeper-operator:v3.20.2
+                  value: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9:latest
+                image: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9-operator:latest
                 imagePullPolicy: IfNotPresent
                 livenessProbe:
                   httpGet:
@@ -545,7 +546,9 @@ spec:
   provider:
     name: Red Hat
   relatedImages:
-  - image: quay.io/gatekeeper/gatekeeper:v3.20.1
+  - image: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9:latest
     name: gatekeeper
+  - image: image-registry.openshift-image-registry.svc:5000/gatekeeper/gatekeeper-rhel9-operator:latest
+    name: gatekeeper-operator
   replaces: gatekeeper-operator-product.v3.20.1
   version: "3.20.2"
