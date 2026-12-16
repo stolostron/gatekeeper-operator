@@ -3,7 +3,7 @@
 set -e
 
 # Gatekeeper Operator image
-stage_operator_img="quay.io/redhat-user-workloads/gatekeeper-tenant/gatekeeper-operator-3-19/gatekeeper-operator-3-19@sha256:8b2a4c887893aaab26855ae3bbe0b0d7ccfee306edc535ea02d9eaa84a776ef2"
+stage_operator_img="quay.io/redhat-user-workloads/gatekeeper-tenant/gatekeeper-operator-3-19/gatekeeper-operator-3-19@sha256:9ae967aef225e65b1d8535649b2f3affa7e111fca6bc3f5dbdecd943a9f0a10b"
 operator_img="registry.redhat.io/gatekeeper/gatekeeper-rhel9-operator@${stage_operator_img##*@}"
 # Gatekeeper image
 stage_gatekeeper_img="quay.io/redhat-user-workloads/gatekeeper-tenant/gatekeeper-operator-3-19/gatekeeper-3-19@sha256:d9b043ae62ad238694bdce1d0a3d84b965771b1e7bd6a9c72c74dabb7db02732"
